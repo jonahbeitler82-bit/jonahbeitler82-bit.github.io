@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutzerklärung</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
+<style>
+  :root { --bg: #f6f6f4; --fg: #1d1d1f; --muted: #6e6e73; --accent: #0a84ff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111113; --fg: #f2f2f7; --muted: #a1a1a6; --accent: #64d2ff; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 16px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 16px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+  p, li { color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="in">Datenschutzerklärung – Live Dashboard</h1>
+  <p class="in">Live Dashboard ist eine private App, die nur der Betreiber selbst für sein eigenes Google-Konto nutzt. Sie läuft auf seinem eigenen Computer.</p>
+
+  <h2 class="in">Welche Google-Daten gelesen werden</h2>
+  <ul class="in">
+    <li><b>Gmail (nur lesen):</b> Mails von Vinted und Kleinanzeigen, um Käufe, Verkäufe und Sendungen anzuzeigen.</li>
+    <li><b>Google Health (nur lesen):</b> Schlaf, Aktivität und Körperwerte, um sie im Dashboard anzuzeigen.</li>
+  </ul>
+  <p class="in">Die App schreibt, löscht oder versendet nichts in diesen Konten.</p>
+
+  <h2 class="in">Speicherung und Weitergabe</h2>
+  <p class="in">Die gelesenen Daten werden nur lokal auf dem Computer des Betreibers gespeichert. Sie werden nicht verkauft, nicht für Werbung genutzt und nicht an andere Personen weitergegeben.</p>
+  <p class="in">Für die eingebaute Assistent-Funktion schickt die App auf Anfrage des Betreibers eine Zusammenfassung der Dashboard-Daten an die Google Gemini API, um eine Antwort zu erzeugen.</p>
+
+  <h2 class="in">Widerruf</h2>
+  <p class="in">Der Zugriff kann jederzeit unter <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> entzogen werden. Danach liest die App keine Google-Daten mehr.</p>
+
+  <p class="in"><a href="./">Zur Startseite</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lenis = new Lenis();
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    gsap.from('.in', { y: 16, opacity: 0, duration: 0.6, stagger: 0.05, ease: 'power2.out' });
+  }
+</script>
+</body>
+</html>

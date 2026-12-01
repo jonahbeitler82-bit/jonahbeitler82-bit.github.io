@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Dashboard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
+<style>
+  :root { --bg: #f6f6f4; --fg: #1d1d1f; --muted: #6e6e73; --accent: #0a84ff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #111113; --fg: #f2f2f7; --muted: #a1a1a6; --accent: #64d2ff; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 16px; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 16px; }
+  p { color: var(--muted); }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="in">Live Dashboard</h1>
+  <p class="in">Ein privates Dashboard für den persönlichen Gebrauch. Es läuft nur auf dem eigenen Computer des Betreibers und zeigt ihm eigene Daten wie Sendungen, Termine und Gesundheitswerte an einer Stelle.</p>
+  <p class="in">Die App ist nicht öffentlich nutzbar und hat keine weiteren Nutzer.</p>
+  <p class="in"><a href="datenschutz.html">Datenschutzerklärung</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lenis = new Lenis();
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    gsap.from('.in', { y: 16, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power2.out' });
+  }
+</script>
+</body>
+</html>
